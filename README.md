@@ -3,6 +3,9 @@
 > [!WARNING]
 > The only official places to get modulo are this repository and [the website](https://budioustheiii.github.io/Modulo/).
 
+> [!INFO]
+> Feel free to contribute! Any help would be greatly appreciated.
+
 # Modulo
 
 A visual website builder for Windows. Lay out pages on a canvas, connect what they do in a node graph, and export plain HTML, CSS and JavaScript you can host anywhere.
