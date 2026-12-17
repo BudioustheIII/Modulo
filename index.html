@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modulo: a visual website builder for Windows</title>
+  <meta name="description" content="Lay out pages on a canvas, connect what they do in a node graph, and export plain HTML, CSS and JavaScript you can host anywhere.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:title" content="Modulo: a visual website builder for Windows">
+  <meta property="og:description" content="Lay out pages on a canvas, connect what they do in a node graph, and export plain HTML, CSS and JavaScript.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://budioustheiii.github.io/Modulo/assets/og.jpg">
+  <meta property="og:url" content="https://budioustheiii.github.io/Modulo/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://budioustheiii.github.io/Modulo/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Hold the first paint for the intro. main.js plays it; the timer is a safety net.
+    if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("intro");
+      setTimeout(() => document.documentElement.classList.contains("playing") || document.documentElement.classList.remove("intro"), 4000);
+    }
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <symbol id="mark" viewBox="470 312 597 376"><path d="M470 560Q470 543 484 533L758 322Q766 316 772 316Q788 316 788 332L788 436Q788 453 774 464L503 680Q494 688 486 688Q470 688 470 672ZM717 584Q717 566 731 555L1033 318Q1041 312 1049 312Q1067 312 1067 328L1067 660Q1067 686 1041 686L830 686Q824 686 824 680Q824 676 829 672L970 548Q979 540 979 527L979 506L757 681Q749 688 735 688Q717 688 717 672Z"/></symbol>
+  </svg>
+
+  <div class="curtain" aria-hidden="true"></div>
+  <svg class="intro-mark" id="introMark" viewBox="470 312 597 376" aria-hidden="true">
+    <path d="M470 560Q470 543 484 533L758 322Q766 316 772 316Q788 316 788 332L788 436Q788 453 774 464L503 680Q494 688 486 688Q470 688 470 672Z"/>
+    <path d="M717 584Q717 566 731 555L1033 318Q1041 312 1049 312Q1067 312 1067 328L1067 660Q1067 686 1041 686L830 686Q824 686 824 680Q824 676 829 672L970 548Q979 540 979 527L979 506L757 681Q749 688 735 688Q717 688 717 672Z"/>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="hero">
+    <div class="nav-wrap wrap">
+    <header class="nav">
+      <a class="brand" href="#top" aria-label="Modulo, home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg>
+        <span>Modulo</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#canvas">Canvas</a>
+        <a href="#nodes">Nodes</a>
+        <a href="#export">Export</a>
+      </nav>
+      <a class="nav-github" href="https://github.com/BudioustheIII/Modulo" aria-label="Modulo on GitHub" title="GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+      </a>
+      <a class="btn btn-line nav-cta" href="https://github.com/BudioustheIII/Modulo/releases/latest/download/Modulo-Setup.exe">Download</a>
+    </header>
+    </div>
+
+    <div class="hero-copy wrap" id="top">
+      <h1><span class="line">Draw the site.</span> <span class="line">Wire what it does.</span></h1>
+      <div class="hero-side">
+        <p>Modulo is a visual website builder for Windows. Lay out pages on a canvas, connect what they do in a node graph, and export plain HTML you can host anywhere.</p>
+        <a class="btn btn-solid" href="https://github.com/BudioustheIII/Modulo/releases/latest/download/Modulo-Setup.exe">Download for Windows</a>
+      </div>
+    </div>
+
+    <div class="showcase wrap">
+      <a class="shot" href="assets/modulo-app-1917.webp" aria-label="Open the Modulo screenshot at full size">
+        <img
+          src="assets/modulo-app-1280.webp"
+          srcset="assets/modulo-app-800.webp 800w, assets/modulo-app-1280.webp 1280w, assets/modulo-app-1917.webp 1917w"
+          sizes="(min-width: 1400px) 1320px, 94vw"
+          width="1917" height="1078" fetchpriority="high"
+          alt="The Modulo editor. Elements on the left, properties on the right, and a page about cats open on the canvas at 1280 pixels wide.">
+      </a>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="canvas-sec wrap" id="canvas">
+      <div class="canvas-copy">
+        <h2>Put it where you want it.<br>It stays there.</h2>
+        <p>Drag an element anywhere on the page. Hold <kbd>J</kbd> while you drag and it locks to the nearest edge, corner or centre, then keeps that place at every screen width.</p>
+        <p>Try it with the Adopt button, then switch to mobile.</p>
+
+        <div class="lock">
+          <div class="lock-grid" id="lockGrid" role="group" aria-label="Lock the button to"></div>
+          <p class="lock-state" id="lockState" aria-live="polite">Locked to bottom right</p>
+        </div>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="board-wrap" id="boardWrap">
+          <p class="board-label"><span id="boardName">Desktop</span> <span id="boardWidth">1280px</span></p>
+          <div class="board" id="board">
+            <div class="guide" id="guide" hidden></div>
+            <button type="button" class="pin" id="pin" aria-describedby="lockState">Adopt</button>
+          </div>
+        </div>
+        <div class="sizes" role="group" aria-label="Screen width">
+          <button type="button" data-w="1280" data-name="Desktop" aria-pressed="true">Desktop</button>
+          <button type="button" data-w="768" data-name="Tablet" aria-pressed="false">Tablet</button>
+          <button type="button" data-w="390" data-name="Mobile" aria-pressed="false">Mobile</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="nodes-sec" id="nodes">
+      <div class="wrap">
+        <div class="nodes-head">
+          <h2 id="liveHeading">Change a node and this page changes with it.</h2>
+        </div>
+        <div class="nodes-intro">
+          <p>Colours, text, layout and clicks all travel along wires. This graph is connected to the page you are reading: edit a value, or drag from one socket to another to rewire it.</p>
+          <button type="button" class="btn btn-line" id="resetGraph">Reset graph</button>
+        </div>
+        <div class="graph" id="graph" role="group" aria-label="Node graph wired to this page">
+          <svg class="wires" id="wires" aria-hidden="true"></svg>
+        </div>
+        <p class="graph-status" id="graphStatus" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="export-sec" id="export">
+      <div class="wrap export-grid">
+        <div class="export-copy">
+          <h2>What comes out is just a website.</h2>
+          <p>No framework and nothing that calls home to Modulo. Classes take the names you gave your layers, so the code reads the way the page does.</p>
+          <p>This is the starter project, exported and untouched. If a page has no interactions, the script is left out.</p>
+          <div class="files" role="tablist" aria-label="Exported files">
+            <button type="button" role="tab" id="tab-html" aria-controls="pane-html" aria-selected="true"><span>index.html</span><span>3.0 KB</span></button>
+            <button type="button" role="tab" id="tab-css" aria-controls="pane-css" aria-selected="false" tabindex="-1"><span>css/styles.css</span><span>7.6 KB</span></button>
+            <button type="button" role="tab" id="tab-js" aria-controls="pane-js" aria-selected="false" tabindex="-1"><span>js/main.js</span><span>4.3 KB</span></button>
+          </div>
+        </div>
+        <div class="code">
+          <pre id="pane-html" role="tabpanel" aria-labelledby="tab-html" tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;<b>Northwind</b>&lt;/title&gt;
+  &lt;meta name="description" content="Built with Modulo"&gt;
+  &lt;meta name="generator" content="Modulo"&gt;
+  &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+  &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+  &lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&amp;display=swap"&gt;
+  &lt;link rel="stylesheet" href="css/styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main class="<b>page</b>"&gt;
+    &lt;header class="<b>navigation</b>"&gt;
+      &lt;h3 class="<b>logo</b>"&gt;<b>Northwind</b>&lt;/h3&gt;
+      &lt;nav class="<b>nav-links</b>"&gt;
+        &lt;a class="<b>product-link</b>" href="#features"&gt;<b>Product</b>&lt;/a&gt;
+        &lt;a class="<b>features-link</b>" href="#features"&gt;<b>Features</b>&lt;/a&gt;
+        &lt;a class="<b>pricing-link</b>" href="#features"&gt;<b>Pricing</b>&lt;/a&gt;
+      &lt;/nav&gt;
+      &lt;button class="<b>nav-cta</b>" type="button"&gt;<b>Sign up</b>&lt;/button&gt;
+      &lt;button class="<b>menu-button</b>" type="button"&gt;<b>Menu</b>&lt;/button&gt;
+    &lt;/header&gt;
+    &lt;nav class="<b>mobile-menu</b>"&gt;
+      &lt;a class="<b>menu-product</b>" href="#features"&gt;<b>Product</b>&lt;/a&gt;
+      &lt;a class="<b>menu-features</b>" href="#features"&gt;<b>Features</b>&lt;/a&gt;
+      &lt;a class="<b>menu-pricing</b>" href="#features"&gt;<b>Pricing</b>&lt;/a&gt;
+      &lt;a class="<b>menu-sign-up</b>" href="#features"&gt;<b>Sign up</b>&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;section class="<b>hero</b>"&gt;
+      &lt;h1 class="<b>hero-title</b>"&gt;<b>Build websites visually.</b>&lt;/h1&gt;
+      &lt;p class="<b>hero-copy</b>"&gt;<b>Design pages on a canvas, connect behaviour with nodes, and export a clean website that runs anywhere.</b>&lt;/p&gt;
+      &lt;button class="<b>hero-cta</b>" type="button"&gt;<b>Explore features</b>&lt;/button&gt;
+      &lt;img class="<b>hero-image</b>" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20200%22%3E%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22%23e9e9ec%22%2F%3E%3Cpath%20d%3D%22M118%20128l28-34%2022%2026%2014-16%2026%2024z%22%20fill%3D%22%23c4c4cc%22%2F%3E%3Ccircle%20cx%3D%22196%22%20cy%3D%2280%22%20r%3D%2211%22%20fill%3D%22%23c4c4cc%22%2F%3E%3C%2Fsvg%3E" alt="Product preview" loading="lazy"&gt;
+    &lt;/section&gt;
+    &lt;section class="<b>features</b>"&gt;
+      &lt;h2 class="<b>features-title</b>"&gt;<b>Everything connects</b>&lt;/h2&gt;
+      &lt;div class="<b>feature-grid</b>"&gt;
+        &lt;div class="<b>card-1</b>"&gt;
+          &lt;h3 class="<b>card-1-title</b>"&gt;<b>Visual canvas</b>&lt;/h3&gt;
+          &lt;p class="<b>card-1-body</b>"&gt;<b>Drag elements, nest containers and fine-tune every breakpoint.</b>&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="<b>card-2</b>"&gt;
+          &lt;h3 class="<b>card-2-title</b>"&gt;<b>Node graph</b>&lt;/h3&gt;
+          &lt;p class="<b>card-2-body</b>"&gt;<b>Wire styles, text and interactions together like a shader graph.</b>&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="<b>card-3</b>"&gt;
+          &lt;h3 class="<b>card-3-title</b>"&gt;<b>Clean export</b>&lt;/h3&gt;
+          &lt;p class="<b>card-3-body</b>"&gt;<b>Plain HTML, CSS and a tiny script. No lock-in, no runtime.</b>&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;footer class="<b>footer</b>"&gt;
+      &lt;p class="<b>footer-note</b>"&gt;<b>© Northwind. Made with Modulo.</b>&lt;/p&gt;
+      &lt;a class="<b>footer-link</b>" href="#"&gt;<b>Back to top</b>&lt;/a&gt;
+    &lt;/footer&gt;
+  &lt;/main&gt;
+  &lt;script src="js/main.js" defer&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          <pre id="pane-css" role="tabpanel" aria-labelledby="tab-css" tabindex="0" hidden><code>/* Generated by Modulo — Northwind */
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, h4, h5, h6, p, figure, hr { margin: 0; }
+h1, h2, h3, h4, h5, h6, p { overflow-wrap: break-word; }
+img, video, iframe { display: block; max-width: 100%; }
+iframe { border: 0; }
+a { color: inherit; }
+hr { border: none; height: 1px; }
+button, a.m-btn { font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
+<b>.m-hidden</b> { display: none !important; }
+body {
+  font-family: 'Inter', 'Inter Variable', system-ui, sans-serif;
+  background-color: #ffffff;
+  color: #111111;
+  -webkit-font-smoothing: antialiased;
+}
+<b>.page</b> {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+<b>.navigation</b> {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: auto;
+  min-height: 72px;
+  padding: 16px 48px;
+  background-color: #ffffff;
+}
+
+<b>.logo</b> {
+  width: auto;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.4px;
+  color: #09090b;
+}
+
+<b>.nav-links</b> {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 28px;
+  width: auto;
+  height: auto;
+  min-height: auto;
+  padding: 0;
+}
+
+<b>.product-link</b> {
+  font-size: 15px;
+  color: #3f3f46;
+  text-decoration: none;
+}
+
+<b>.features-link</b> {
+  font-size: 15px;
+  color: #3f3f46;
+  text-decoration: none;
+}
+
+<b>.pricing-link</b> {
+  font-size: 15px;
+  color: #3f3f46;
+  text-decoration: none;
+}
+
+<b>.nav-cta</b> {
+  padding: 10px 16px;
+  background-color: #111111;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+<b>.menu-button</b> {
+  display: none;
+  padding: 8px 14px;
+  background-color: #f4f4f5;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #111111;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+<b>.mobile-menu</b> {
+  display: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+  height: auto;
+  min-height: auto;
+  padding: 8px 20px 16px 20px;
+  background-color: #fafafa;
+}
+
+<b>.menu-product</b> {
+  padding: 10px 0;
+  font-size: 17px;
+  color: #18181b;
+  text-decoration: none;
+}
+
+<b>.menu-features</b> {
+  padding: 10px 0;
+  font-size: 17px;
+  color: #18181b;
+  text-decoration: none;
+}
+
+<b>.menu-pricing</b> {
+  padding: 10px 0;
+  font-size: 17px;
+  color: #18181b;
+  text-decoration: none;
+}
+
+<b>.menu-sign-up</b> {
+  padding: 10px 0;
+  font-size: 17px;
+  color: #18181b;
+  text-decoration: none;
+}
+
+<b>.hero</b> {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 600px;
+  background-color: #fafafa;
+}
+
+<b>.hero-title</b> {
+  position: absolute;
+  left: 96px;
+  top: 150px;
+  width: 560px;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -1.6px;
+  color: #09090b;
+}
+
+<b>.hero-copy</b> {
+  position: absolute;
+  left: 96px;
+  top: 300px;
+  width: 460px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: #52525b;
+}
+
+<b>.hero-cta</b> {
+  position: absolute;
+  left: 96px;
+  top: 410px;
+  padding: 14px 24px;
+  background-color: #111111;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+<b>.hero-image</b> {
+  position: absolute;
+  left: 712px;
+  top: 100px;
+  width: 472px;
+  height: 400px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+<b>.features</b> {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  height: auto;
+  padding: 96px 48px;
+  background-color: #ffffff;
+}
+
+<b>.features-title</b> {
+  width: auto;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  color: #09090b;
+  text-align: center;
+}
+
+<b>.feature-grid</b> {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  height: auto;
+  min-height: 120px;
+  max-width: 1100px;
+  padding: 0;
+}
+
+<b>.card-1</b> {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: auto;
+  height: auto;
+  min-height: 64px;
+  padding: 28px;
+  background-color: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 14px;
+  transition: all 0.2s ease;
+}
+
+<b>.card-1-title</b> {
+  width: auto;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.2px;
+  color: #09090b;
+}
+
+<b>.card-1-body</b> {
+  width: auto;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #52525b;
+}
+
+<b>.card-2</b> {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: auto;
+  height: auto;
+  min-height: 64px;
+  padding: 28px;
+  background-color: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 14px;
+  transition: all 0.2s ease;
+}
+
+<b>.card-2-title</b> {
+  width: auto;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.2px;
+  color: #09090b;
+}
+
+<b>.card-2-body</b> {
+  width: auto;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #52525b;
+}
+
+<b>.card-3</b> {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: auto;
+  height: auto;
+  min-height: 64px;
+  padding: 28px;
+  background-color: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 14px;
+  transition: all 0.2s ease;
+}
+
+<b>.card-3-title</b> {
+  width: auto;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.2px;
+  color: #09090b;
+}
+
+<b>.card-3-body</b> {
+  width: auto;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #52525b;
+}
+
+<b>.footer</b> {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: auto;
+  min-height: 64px;
+  padding: 28px 48px;
+  background-color: #0a0a0a;
+  color: #a1a1aa;
+}
+
+<b>.footer-note</b> {
+  width: auto;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #a1a1aa;
+}
+
+<b>.footer-link</b> {
+  font-size: 14px;
+  color: #e4e4e7;
+  text-decoration: underline;
+}
+
+<b>.product-link:hover</b> {
+  color: #09090b;
+}
+
+<b>.features-link:hover</b> {
+  color: #09090b;
+}
+
+<b>.pricing-link:hover</b> {
+  color: #09090b;
+}
+
+<b>.hero-cta:hover</b> {
+  background-color: #3b3b3f;
+}
+
+<b>.card-1:hover</b> {
+  box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+}
+
+<b>.card-2:hover</b> {
+  box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+}
+
+<b>.card-3:hover</b> {
+  box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+}
+
+@media (max-width: 991px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  .menu-button {
+    display: inline-flex;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    height: auto;
+    padding: 56px 32px;
+    position: static;
+  }
+
+  .hero-title {
+    width: 100%;
+    font-size: 52px;
+    position: static;
+    left: auto;
+    top: auto;
+  }
+
+  .hero-copy {
+    width: 100%;
+    position: static;
+    left: auto;
+    top: auto;
+  }
+
+  .hero-cta {
+    position: static;
+    left: auto;
+    top: auto;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: 320px;
+    position: static;
+    left: auto;
+    top: auto;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .navigation {
+    padding: 16px 20px;
+  }
+
+  .hero {
+    padding: 40px 20px;
+  }
+
+  .hero-title {
+    font-size: 40px;
+    letter-spacing: -1px;
+  }
+
+  .hero-image {
+    height: 220px;
+  }
+
+  .features {
+    gap: 28px;
+    padding: 56px 20px;
+  }
+
+  .features-title {
+    font-size: 30px;
+  }
+
+  .feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 28px 20px;
+  }
+}
+
+/* Interaction states */
+<b>.mobile-menu.m-shown</b> { display: flex !important; }</code></pre>
+          <pre id="pane-js" role="tabpanel" aria-labelledby="tab-js" tabindex="0" hidden><code>/* Generated by Modulo */
+window.__MODULO__ = {
+  "vars": {
+    "<b>menuOpen</b>": false
+  },
+  "events": [
+    {
+      "on": "click",
+      "el": "e36koponv7i",
+      "run": [
+        "nmvi35ciubh"
+      ]
+    },
+    {
+      "on": "click",
+      "el": "ephwm2lf6af",
+      "run": [
+        "na3p8r53ox8"
+      ]
+    }
+  ],
+  "actions": {
+    "nmvi35ciubh": {
+      "type": "setVar",
+      "name": "<b>menuOpen</b>",
+      "mode": "toggle",
+      "outs": {
+        "then": []
+      }
+    },
+    "na3p8r53ox8": {
+      "type": "scrollTo",
+      "el": "exaz1qp8z2o",
+      "outs": {
+        "then": []
+      }
+    }
+  },
+  "bindings": [
+    {
+      "el": "ednvgh5u01g",
+      "expr": {
+        "op": "and",
+        "a": {
+          "op": "var",
+          "name": "<b>menuOpen</b>"
+        },
+        "b": {
+          "op": "viewport",
+          "cmp": "below",
+          "w": 992
+        }
+      }
+    }
+  ],
+  "targets": {
+    "e36koponv7i": "<b>.menu-button</b>",
+    "ephwm2lf6af": "<b>.hero-cta</b>",
+    "ednvgh5u01g": "<b>.mobile-menu</b>",
+    "exaz1qp8z2o": "<b>.features</b>"
+  }
+};
+
+(function () {
+  "use strict";
+  var P = window.__MODULO__ || {};
+  var T = P.targets || {};
+  var A = P.actions || {};
+  var state = {};
+  for (var k in P.vars || {}) state[k] = !!P.vars[k];
+
+  function el(id) { return T[id] ? document.querySelector(T[id]) : null; }
+  function shown(e) { return !!e &amp;&amp; getComputedStyle(e).display !== "none"; }
+  function setShown(e, v) {
+    if (!e) return;
+    e.classList.toggle("m-shown", !!v);
+    e.classList.toggle("m-hidden", !v);
+  }
+  function ev(x) {
+    if (!x) return false;
+    switch (x.op) {
+      case "const": return !!x.v;
+      case "var": return !!state[x.name];
+      case "not": return !ev(x.a);
+      case "and": return ev(x.a) &amp;&amp; ev(x.b);
+      case "or": return ev(x.a) || ev(x.b);
+      case "xor": return ev(x.a) !== ev(x.b);
+      case "viewport": return x.cmp === "below" ? window.innerWidth &lt; x.w : window.innerWidth &gt;= x.w;
+      case "visible": return shown(el(x.el));
+    }
+    return false;
+  }
+  function refresh() {
+    (P.bindings || []).forEach(function (b) { setShown(el(b.el), ev(b.expr)); });
+  }
+  function run(ids) { (ids || []).forEach(exec); }
+  function exec(id) {
+    var a = A[id];
+    if (!a) return;
+    var t = a.el ? el(a.el) : null;
+    var o = a.outs || {};
+    switch (a.type) {
+      case "visibility":
+        if (t) setShown(t, a.mode === "show" ? true : a.mode === "hide" ? false : !shown(t));
+        break;
+      case "class":
+        if (t) {
+          if (a.mode === "add") t.classList.add(a.cls);
+          else if (a.mode === "remove") t.classList.remove(a.cls);
+          else t.classList.toggle(a.cls);
+        }
+        break;
+      case "setText":
+        if (t) t.textContent = a.text;
+        break;
+      case "openUrl":
+        if (a.newTab) window.open(a.url, "_blank", "noopener");
+        else window.location.href = a.url;
+        break;
+      case "scrollTo":
+        if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+        break;
+      case "setVar":
+        state[a.name] = a.mode === "toggle" ? !state[a.name] : a.mode === "true";
+        refresh();
+        break;
+      case "branch":
+        run(ev(a.cond) ? o["true"] : o["false"]);
+        return;
+      case "delay":
+        setTimeout(function () { run(o.then); }, a.ms);
+        return;
+    }
+    run(o.then);
+  }
+  function init() {
+    refresh();
+    window.addEventListener("resize", refresh);
+    (P.events || []).forEach(function (e) {
+      if (e.on === "load") { run(e.run); return; }
+      var t = el(e.el);
+      if (!t) return;
+      if (e.on === "inview") {
+        if (!("IntersectionObserver" in window)) { run(e.run); return; }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            run(e.run);
+            if (e.once) io.disconnect();
+          });
+        }, { threshold: 0.15 });
+        io.observe(t);
+        return;
+      }
+      t.addEventListener(e.on, function (evt) {
+        if (e.on === "click" &amp;&amp; t.tagName === "A") {
+          var href = t.getAttribute("href");
+          if (!href || href === "#") evt.preventDefault();
+        }
+        run(e.run);
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="desk-sec wrap">
+      <div class="desk-copy">
+        <h2>Your project is a file on your computer.</h2>
+        <p>There is no account to make. Each site saves as one .modulo file, and Modulo keeps saving it while you work. If the app closes before you saved, it offers your changes back the next time you open it.</p>
+      </div>
+      <dl class="keys">
+        <div><dt>Switch to the canvas</dt><dd><kbd>Ctrl</kbd><kbd>1</kbd></dd></div>
+        <div><dt>Switch to the node graph</dt><dd><kbd>Ctrl</kbd><kbd>2</kbd></dd></div>
+        <div><dt>Add a node</dt><dd><kbd>Shift</kbd><kbd>A</kbd></dd></div>
+        <div><dt>Lock while dragging</dt><dd><kbd>J</kbd></dd></div>
+        <div><dt>Preview the site</dt><dd><kbd>Ctrl</kbd><kbd>P</kbd></dd></div>
+        <div><dt>Export</dt><dd><kbd>Ctrl</kbd><kbd>E</kbd></dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="end">
+    <div class="wrap"><svg class="end-mark" viewBox="470 312 597 376" aria-hidden="true"><use href="#mark" x="470" y="312" width="597" height="376"/></svg></div>
+    <div class="wrap end-inner">
+      <h2>Start with a blank page.</h2>
+      <div class="end-side">
+        <a class="btn btn-solid" href="https://github.com/BudioustheIII/Modulo/releases/latest/download/Modulo-Setup.exe">Download for Windows</a>
+        <p>Version 0.1.0, 64-bit, 2.5 MB</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
