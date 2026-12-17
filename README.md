@@ -3,7 +3,7 @@
 > [!WARNING]
 > The only official places to get modulo are this repository and [the website](https://budioustheiii.github.io/Modulo/).
 
-> [!INFO]
+> [!NOTE]
 > Feel free to contribute! Any help would be greatly appreciated.
 
 # Modulo
