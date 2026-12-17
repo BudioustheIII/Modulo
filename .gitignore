@@ -1,0 +1,14 @@
+node_modules
+dist
+src-tauri/target
+src-tauri/gen
+*.log
+*.tsbuildinfo
+desktop.ini
+
+# Local working files. The README uses docs/example.png.
+/examplehtml.txt
+/example.png
+
+# The website lives on the `website` branch, checked out here.
+/landing
